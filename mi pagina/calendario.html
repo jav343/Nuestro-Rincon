@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>📅 Nuestro Calendario 💕</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="calendario">
+
+    <h1>💖 Nuestro Calendario de Amor 💖</h1>
+    <p>✨ Fechas que hacen nuestra historia especial ✨</p>
+
+    <!-- 💕 Sección de fechas importantes -->
+    <div class="fechas">
+        <div class="evento">
+            <h3>🌸 Nuestro aniversario 🌸</h3>
+            <p>11 de julio 💍</p>
+        </div>
+
+        <div class="evento">
+            <h3>🎂 Tu cumpleaños 🎂</h3>
+            <p>23 de Marzo 🎉</p>
+        </div>
+
+        <div class="evento">
+            <h3>💞 Día que nos volvimos a hablar 💞</h3>
+            <p>18 de Junio de 2024 ✨</p>
+        </div>
+
+        <div class="evento">
+            <h3>🌸 Mi cumpleaños 🌸</h3>
+            <p>31 de Octubre 💍</p>
+        </div>
+
+    </div>
+
+    <!-- 💖 Cuenta regresiva al aniversario -->
+    <div class="contador">
+        <h2>⏳ Falta para nuestro aniversario 💕</h2>
+        <p id="cuenta"></p>
+    </div>
+
+    <a href="menu.html" class="volver">⬅ Volver al menú</a>
+
+    <script>
+        // 💖 Cálculo automático de cuenta regresiva hacia el próximo 11 de julio 💖
+        function obtenerProximoAniversario() {
+            const hoy = new Date();
+            const añoActual = hoy.getFullYear();
+            let aniversario = new Date(`${añoActual}-07-11T00:00:00`);
+
+            // Si ya pasó el 11 de julio este año, usa el siguiente año
+            if (hoy > aniversario) {
+                aniversario = new Date(`${añoActual + 1}-07-11T00:00:00`);
+            }
+
+            return aniversario.getTime();
+        }
+
+        const fechaObjetivo = obtenerProximoAniversario();
+
+        const cuentaRegresiva = setInterval(() => {
+            const ahora = new Date().getTime();
+            const diferencia = fechaObjetivo - ahora;
+
+            const dias = Math.floor(diferencia / (1000 * 60 * 60 * 24));
+            const horas = Math.floor((diferencia % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutos = Math.floor((diferencia % (1000 * 60 * 60)) / (1000 * 60));
+            const segundos = Math.floor((diferencia % (1000 * 60)) / 1000);
+
+            const cuenta = document.getElementById("cuenta");
+
+            if (diferencia > 0) {
+                cuenta.innerHTML = `${dias} días, ${horas} horas, ${minutos} minutos y ${segundos} segundos 💕`;
+            } else {
+                cuenta.innerHTML = "¡Feliz aniversario, mi amor! 💖🎉💐";
+                clearInterval(cuentaRegresiva);
+            }
+        }, 1000);
+    </script>
+</body>
+</html>

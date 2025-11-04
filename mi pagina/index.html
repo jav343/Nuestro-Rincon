@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Para ti 💖</title>
+  <style>
+    :root {
+      --rosa:#ff7aa2;
+      --fondo:#fff0f5;
+      --texto:#5c0034;
+      --acento:#ff2d8b;
+      --fuente:'Georgia','Times New Roman',serif;
+    }
+
+    body {
+      margin:0;
+      height:100vh;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      justify-content:center;
+      background:linear-gradient(180deg,var(--fondo),#ffe2eb);
+      font-family:var(--fuente);
+      color:var(--texto);
+      overflow:hidden;
+    }
+
+    h1 {
+      font-size:2.4rem;
+      color:var(--acento);
+      text-align:center;
+      margin-bottom:10px;
+    }
+
+    p {
+      text-align:center;
+      font-size:1.1rem;
+      margin-bottom:30px;
+    }
+
+    input {
+      padding:12px 16px;
+      border:2px solid var(--acento);
+      border-radius:8px;
+      font-size:1rem;
+      outline:none;
+      width:220px;
+      text-align:center;
+    }
+
+    button {
+      margin-top:20px;
+      background:var(--acento);
+      color:white;
+      border:none;
+      padding:12px 25px;
+      font-size:1rem;
+      border-radius:30px;
+      cursor:pointer;
+      transition:transform 0.2s ease;
+      box-shadow:0 5px 15px rgba(255,105,180,0.25);
+    }
+
+    button:hover {
+      transform:scale(1.05);
+    }
+
+    .error {
+      color:red;
+      margin-top:15px;
+      display:none;
+    }
+
+    .corazones {
+      position:fixed;
+      top:0;
+      left:0;
+      width:100%;
+      height:100%;
+      z-index:-1;
+      overflow:hidden;
+    }
+
+    .corazon {
+      position:absolute;
+      font-size:22px;
+      animation:flotar 8s linear infinite;
+      opacity:0.6;
+    }
+
+    @keyframes flotar {
+      0% {
+        transform:translateY(100vh) scale(0.6);
+        opacity:0;
+      }
+      10% {
+        opacity:1;
+      }
+      90% {
+        opacity:1;
+      }
+      100% {
+        transform:translateY(-10vh) scale(1.2);
+        opacity:0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="corazones"></div>
+
+  <h1>💌 Bienvenida, mi amor 💌</h1>
+  <p>Antes de entrar a nuestro rincón, escribe nuestra fecha especial 💖</p>
+
+  <!-- Puedes escribir: 11/07/24  o  110724  o  11-07-24  o  11 07 24 -->
+  <input type="text" id="clave" placeholder="">
+  <button onclick="verificar()">Entrar</button>
+  <p class="error" id="error">Ups... contraseña incorrecta 😔</p>
+
+  <script>
+    /**************************************************
+     * Cambia aquí la contraseña si quieres otra:
+     * Debe estar en formato DIGITOS solamente:
+     * Ejemplo para 11/07/24  -> usar "110724"
+     * Ejemplo para 11/07/2024 -> usar "11072024"
+     **************************************************/
+    const claveCorrecta = "110724"; // <-- AQUI CAMBIAS LA CONTRASEÑA (solo dígitos)
+
+    function normalizar(texto){
+      // quitar todos los caracteres que no sean dígitos
+      return (texto || "").toString().replace(/\D/g,'');
+    }
+
+    function verificar() {
+      const raw = document.getElementById("clave").value.trim();
+      const error = document.getElementById("error");
+      const entrada = normalizar(raw);
+
+      // Si la entrada está vacía, mostrar error
+      if (!entrada) {
+        error.textContent = "Escribe la fecha de nuestro aniversario (por ejemplo: 11/07/24).";
+        error.style.display = "block";
+        return;
+      }
+
+      // comparar solo los dígitos
+      if (entrada === claveCorrecta) {
+        // redirigir a la carta
+        window.location.href = "carta.html";
+      } else {
+        error.textContent = "Ups... contraseña incorrecta 😔";
+        error.style.display = "block";
+      }
+    }
+
+    // Corazones flotando en el fondo
+    const contenedor = document.querySelector(".corazones");
+    const corazones = ["❤️","💖","💘","💞","💕","💓"];
+    for (let i=0;i<25;i++){
+      const span = document.createElement("span");
+      span.classList.add("corazon");
+      span.textContent = corazones[Math.floor(Math.random()*corazones.length)];
+      span.style.left = Math.random()*100 + "vw";
+      span.style.animationDuration = 6 + Math.random()*5 + "s";
+      span.style.fontSize = 16 + Math.random()*24 + "px";
+      span.style.animationDelay = Math.random()*5 + "s";
+      contenedor.appendChild(span);
+    }
+  </script>
+</body>
+</html>

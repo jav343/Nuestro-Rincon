@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nuestro rincón 💖</title>
+  <style>
+    :root {
+      --rosa:#ffb6c1;
+      --fondo:#fff0f5;
+      --texto:#5b002b;
+      --acento:#ff3c91;
+      --fuente:'Georgia','Times New Roman',serif;
+    }
+
+    body {
+      margin:0;
+      padding:0;
+      background:linear-gradient(to bottom right, var(--fondo), #ffe4e9);
+      font-family:var(--fuente);
+      color:var(--texto);
+      overflow-x:hidden;
+    }
+
+    .contenedor {
+      max-width:900px;
+      margin:60px auto;
+      padding:40px;
+      background-color:rgba(255,255,255,0.85);
+      border-radius:20px;
+      box-shadow:0 0 20px rgba(255,182,193,0.5);
+      position:relative;
+      z-index:2;
+      animation:aparecer 2s ease;
+    }
+
+    @keyframes aparecer {
+      from {opacity:0; transform:translateY(20px);}
+      to {opacity:1; transform:translateY(0);}
+    }
+
+    h1 {
+      text-align:center;
+      color:var(--acento);
+      font-size:2.4rem;
+      margin-bottom:25px;
+    }
+
+    p {
+      line-height:1.8;
+      font-size:1.1rem;
+      text-align:justify;
+      margin-bottom:18px;
+    }
+
+    button {
+      display:block;
+      margin:40px auto 0 auto;
+      background:var(--acento);
+      color:white;
+      border:none;
+      padding:14px 35px;
+      font-size:1.1rem;
+      border-radius:40px;
+      cursor:pointer;
+      transition:all 0.3s ease;
+      box-shadow:0 5px 15px rgba(255,105,180,0.3);
+    }
+
+    button:hover {
+      transform:scale(1.07);
+      background:#ff2d8b;
+    }
+
+    .corazones {
+      position:fixed;
+      top:0;
+      left:0;
+      width:100%;
+      height:100%;
+      overflow:hidden;
+      z-index:0;
+      pointer-events:none;
+    }
+
+    .corazon {
+      position:absolute;
+      color:#ff6fa5;
+      animation:flotar 10s linear infinite;
+      opacity:0.6;
+    }
+
+    @keyframes flotar {
+      0% {transform:translateY(100vh) scale(0.6);opacity:0;}
+      10% {opacity:1;}
+      90% {opacity:1;}
+      100% {transform:translateY(-10vh) scale(1.2);opacity:0;}
+    }
+  </style>
+</head>
+<body>
+
+  <div class="corazones"></div>
+
+  <div class="contenedor">
+    <h1>💌 Nuestro rincón en el tiempo 💌</h1>
+
+    <p>Dicen que el amor se demuestra con detalles, y yo quise crear algo que no se marchite, algo que no dependa del tiempo ni de la distancia.
+    Por eso, hice esta página. No es solo un sitio web: es un pedacito de mí, un reflejo de lo que siento cada vez que pienso en ti.
+    Aquí no hay códigos ni programas, aquí hay sentimientos disfrazados de letras, colores y melodías.</p>
+
+    <p>Cada vez que entres, quiero que sientas que estás cruzando la puerta hacia un pequeño universo hecho solo para nosotros.
+    Un lugar donde el ruido del mundo se apaga, y donde solo quedamos tú y yo, entre recuerdos, canciones y promesas.</p>
+
+    <p>🌸 En la primera pantalla te espera una puerta con una clave: nuestro aniversario.
+    Porque esta historia tiene un origen, un día donde todo empezó a cambiar.
+    Y cada vez que pongas esa fecha, será como abrir un cofre lleno de momentos, emociones y razones para seguir creyendo.</p>
+
+    <p>Cuando entres al menú, verás los caminos que forman nuestro mundo:
+    las cartas, que guardan las palabras que me cuesta decir;
+    la galería, donde viven nuestras sonrisas, miradas y momentos congelados en el tiempo;
+    el álbum musical, donde suenan las canciones que nos unen incluso cuando no estamos juntos;
+    y el calendario, que marca los días que faltan para volver a celebrar lo nuestro, como si el tiempo girara alrededor de nuestro amor.</p>
+
+    <p>💌 En las cartas, escribí lo que no siempre logro expresar.
+    Cada palabra es una parte de mí que se siente más viva cuando pienso en ti.
+    A veces los mensajes que te envío son cortos, otras veces infinitos, pero todos nacen de lo mismo: el deseo de recordarte cuánto significas.
+    En este espacio, puedes leer lo que el alma grita cuando el silencio se hace grande.</p>
+
+    <p>🖼️ En la galería, cada foto guarda una historia.
+    Son instantes que quedaron atrapados para siempre, pruebas de que existimos, de que somos reales, de que entre tantos rostros, el mío siempre te busca a ti.
+    Cada imagen es una promesa, una forma de decirte: “esto que vivimos, no lo olvido, lo guardo aquí, donde el tiempo no puede tocarlo”.</p>
+
+    <p>🎶 En el álbum musical, están las canciones que me acompañan cuando no estás.
+    Algunas son tristes, otras felices, pero todas me recuerdan a ti.
+    Porque en cada nota hay un pedacito de nosotros:
+    en las letras que hablan de amor, en los silencios que duelen, en los coros que gritan lo que a veces callo.
+    Y cuando escuches alguna, quiero que recuerdes que, sin importar la distancia o el día, siempre hay una melodía que nos conecta.</p>
+
+    <p>📅 En el calendario, marqué la fecha que me cambió la vida: el 11 de julio.
+    Ese día no solo empezó una historia, empezó una promesa.
+    Por eso hay una cuenta regresiva, porque cada segundo que pasa me acerca más a ti,
+    y porque quiero que, cuando veas que el contador llega a cero, sonrías sabiendo que ese día, de alguna forma, siempre volveremos a encontrarnos.</p>
+
+    <p>Cada corazón en esta página late por ti.
+    Cada color, cada fondo, cada movimiento está ahí por una razón.
+    Los tulipanes, las lilis, los destellos, los tonos suaves… no son decoración, son símbolos.
+    Representan la calma que me das, la belleza con la que llenas mis días, y la luz con la que cambias mis noches.</p>
+
+    <p>Quise que todo fuera personal, que cada detalle hablara de nosotros.
+    No quiero que esta página sea solo un regalo bonito; quiero que sea un refugio.
+    Un lugar donde puedas volver cuando me extrañes,
+    cuando necesites una sonrisa,
+    cuando quieras sentir que todavía estoy ahí, pensando en ti, como siempre lo hago.</p>
+
+    <p>Y con el tiempo, quiero seguir llenándola de cosas nuestras.
+    Más cartas, más fotos, más canciones, más memorias.
+    Porque nuestro amor no se detiene: crece, cambia, se transforma.
+    Y quiero que esta página crezca con él, como una historia que nunca termina.</p>
+
+    <p>Así que cuando la abras, recuerda que no estás visitando una web cualquiera.
+    Estás entrando a mi corazón, codificado en cada línea, escondido en cada color.
+    Estás leyendo lo que siento y escuchando lo que callo.</p>
+
+    <p>Esto es para ti.
+    Porque cada palabra, cada imagen, cada canción…
+    todo esto, eres tú.</p>
+
+    <p>Y aunque el mundo cambie, aunque pasen los años,
+    aunque el brillo de las pantallas se apague,
+    esta página seguirá viva,
+    porque fue escrita con algo que no entiende de tecnología:
+    con amor. 💖</p>
+
+    <button onclick="location.href='menu.html'">💞 Seguir al menú 💞</button>
+  </div>
+
+  <script>
+    // Animación de corazones
+    const fondo = document.querySelector(".corazones");
+    const emojis = ["💖","💞","💘","💓","💕"];
+    for (let i=0;i<30;i++){
+      const span = document.createElement("span");
+      span.classList.add("corazon");
+      span.textContent = emojis[Math.floor(Math.random()*emojis.length)];
+      span.style.left = Math.random()*100 + "vw";
+      span.style.animationDuration = 8 + Math.random()*6 + "s";
+      span.style.fontSize = 16 + Math.random()*26 + "px";
+      span.style.animationDelay = Math.random()*5 + "s";
+      fondo.appendChild(span);
+    }
+  </script>
+</body>
+</html>
